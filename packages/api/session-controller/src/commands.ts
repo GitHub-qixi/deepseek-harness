@@ -13,7 +13,7 @@ import type {
   AttachmentAdmissionPart,
 } from '@deepseek-ai/dsh-attachment'
 import type { FileUploadReceiptId, StagedAttachment } from '@deepseek-ai/dsh-client-file-upload/types'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
+import type { } from '@deepseek-ai/dsh-client-file-upload'
 import {
   type ReasoningEffortId, createUserMessage, freezeMessage,
 } from '@deepseek-ai/dsh-llm'
@@ -108,7 +108,7 @@ export class SessionCommandController {
     private readonly ctx: Context,
     private readonly agents: ApiSessionAgentController,
     private readonly defaultCwd: string,
-  ) {}
+  ) { }
 
   /**
    * Create one ordinary Session for a new conversation, reusing the named
@@ -394,6 +394,7 @@ export class SessionCommandController {
         }
         using binding = this.ctx.fileUploads.bindPrompt(agent, admission.receiptIds, request.requestId)
         if (request.mode === 'steer') agent.steer(message)
+        // followup跳转到D:\StoreDevelopmentSoft\gitcode\deepseek-harness\packages\core\agent-loop\src\agent.ts的177行
         else agent.followup(message)
         binding.commit()
       } catch (error) {
