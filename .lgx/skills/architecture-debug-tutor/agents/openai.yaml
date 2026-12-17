@@ -1,4 +1,0 @@
-interface:
-  display_name: "跟着断点学架构"
-  short_description: "沿一条真实业务流程读源码，通过断点和对照实验理解模块分工与设计取舍"
-  default_prompt: "用 $architecture-debug-tutor 带我读懂当前项目。先讲一个业务动作经过哪些模块，再带我验证一个架构问题。第一课详讲，后续只列大纲。"
