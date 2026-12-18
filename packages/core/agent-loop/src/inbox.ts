@@ -143,7 +143,7 @@ export class ReactLoopInbox implements InboxContract {
     private readonly readState: () => InboxProjectionState,
     private readonly session: Session,
     private readonly dispatch: AgentEventDispatch,
-  ) {}
+  ) { }
 
   /** Prompts awaiting individual turns. */
   get nextTurn(): readonly UserMessage[] {
@@ -201,6 +201,7 @@ export class ReactLoopInbox implements InboxContract {
   claim(target: InboxTarget, turn: number): UserMessage[] {
     this.claimDiscarded = false
     const claimed = this.mutate('next-step', 0, this.nextStep.length, [], false)
+    // 在这里消费，我还是没懂
     if (target === 'next-turn') claimed.push(...this.mutate('next-turn', 0, 1, [], false))
     for (const message of claimed) this.dispatch.emit('agent/inbox/claimed', { message, turn })
     return claimed
