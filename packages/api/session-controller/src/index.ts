@@ -281,6 +281,7 @@ export class SessionController extends TypertRemoteService {
    */
   @Remote('prompt')
   async prompt(request: SessionPromptRequest, signal: AbortSignal): Promise<SessionPromptValue> {
+    // 执行取消
     signal.throwIfAborted()
     if (request.content.length > 0 && !hasPromptContent(request.content)) {
       throw new RemoteError('gateway/bad-request', 'prompt content must include non-whitespace text or an attachment', {})

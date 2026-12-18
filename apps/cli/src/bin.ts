@@ -35,6 +35,7 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
     case 'profile': {
       const { runProfile } = await import('./profile-boot.ts')
       try {
+        // 这个函数负责加载对应的应用配置，并启动 Cordis 插件系统。
         await runProfile({
           environment: loadLayeredEnv('dsh'),
           profile: invocation.profile,
